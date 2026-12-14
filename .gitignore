@@ -1,0 +1,7 @@
+# 只跟踪项目说明和可分享的播放器配置；程序、插件和运行数据另行下载。
+/*
+!/README.md
+!/.gitignore
+!/portable_config/
+/portable_config/*
+!/portable_config/mpv.conf
