@@ -20,8 +20,12 @@ Windows 便携版 mpv 播放器，集成 Oxbow Player 桌面界面和个人播�
 
 ## 手动切换运动补帧
 
-播放器默认使用 mpv 的显示同步和内置帧混合。播放视频时按 `Ctrl+Alt+S` 切换 open-svpflow，按 `Ctrl+Alt+M` 切换 MVTools；再次按相同快捷键恢复 mpv 内置插值，也可按 `Ctrl+Alt+D` 直接恢复。三种模式互斥，运动补帧模式的目标帧率均为 60 fps；Oxbow 自定义工具栏也配置了三个入口。快捷键统一在 `portable_config/input.conf` 中设置。
+播放器默认使用 mpv 的显示同步和内置帧混合。`Ctrl+Alt+1` 恢复 mpv 默认插值，`Ctrl+Alt+2` 切换 open-svpflow，`Ctrl+Alt+3` 切换 MVTools；再次按相同的运动补帧快捷键恢复默认插值。三种模式互斥，运动补帧模式的目标帧率均为 60 fps；Oxbow 自定义工具也配置了入口。快捷键统一在 `portable_config/input.conf` 中设置。
 
 本配置使用 [open-svpflow](https://github.com/Z1xus/open-svpflow)（社区开源重实现，nightly-20261123-badc0debd33f）、[MVTools 29](https://pypi.org/project/vapoursynth-mvtools/29/) 和 [mpvTools](https://github.com/mpvConfig/mpvTools) 的 MQ 脚本，随包使用便携版 [VapourSynth R82](https://github.com/vapoursynth/vapoursynth/releases/tag/R82) 和 Python 3.14.0，不需要更改系统 Python 或系统环境变量。组件协议见对应目录的 LICENSE 文件。
 
 open-svpflow 脚本会将需要处理的视频转为 8 位 YUV420，因此开启时不保留 10 位精度；检测到 PQ/HLG HDR 时会阻止启用或自动关闭。MVTools 使用 CPU 运算，10 位 YUV420 合成视频测试保留 10 位；HDR 元数据和实际片源仍需核查。两种脚本对接近或高于 60 fps 的片源会跳过补帧。
+
+## 可选超分
+
+Oxbow 自定义工具提供“mpv 默认缩放”“RTX VSR 超分”和“FSRCNNX 超分”，可在 Oxbow 设置中选择是否显示在工具栏；也可分别按 `Ctrl+Alt+4`、`Ctrl+Alt+5`、`Ctrl+Alt+6` 选择。三种缩放模式互斥，默认保留 mpv 高画质缩放；切换缩放模式不会主动移除补帧滤镜。RTX VSR 需要 NVIDIA 驱动与设置支持，选中时根据当前显示器尺寸计算放大倍率，最高 2 倍，源画面不小于显示器时返回默认缩放。驱动是否真正执行 VSR 取决于驱动设置和片源。FSRCNNX 由 [mpv_PlayKit](https://github.com/hooke007/mpv_PlayKit) 提供，其原作者为 [igv](https://github.com/igv/FSRCNN-TensorFlow)，随包着色器保留原许可声明；放大倍率较小时可能不会触发。补帧与超分同时使用时需根据实际片源检查性能和画质。
