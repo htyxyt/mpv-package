@@ -2,3 +2,6 @@
 *.log
 portable_config/cache/
 portable_config/watch_later/
+# Python 运行缓存
+__pycache__/
+*.pyc
